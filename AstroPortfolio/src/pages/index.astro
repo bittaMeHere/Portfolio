@@ -1,16 +1,243 @@
+
 ---
+const projects = [
+  {
+    title: "Feynman Diagram Converter",
+    category: "Computational Physics",
+    description: "Exploring the translation of particle interaction diagrams into mathematical representations and physical amplitudes.",
+    status: "In development",
+  },
+  {
+    title: "Scholix",
+    category: "Software & Entrepreneurship",
+    description: "Building a tutoring platform focused on connecting students with high-quality academic support.",
+    status: "Active",
+  },
+  {
+    title: "Engineering & Research",
+    category: "Mechanical Engineering · Physics",
+    description: "Investigating engineering systems, applied physics and computational approaches to scientific problems.",
+    status: "Ongoing",
+  },
+];
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="The personal portfolio of an engineer and physics student exploring computation, research and technology." />
+    <meta name="theme-color" content="#101820" />
+    <title>Your Name — Engineering & Physics</title>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/">YOUR NAME<span>.</span></a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#interests">Interests</a>
+        <a href="mailto:your.email@example.com">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">ENGINEERING · PHYSICS · COMPUTATION</p>
+        <h1>Understanding the world.<br /><span>Building what comes next.</span></h1>
+        <p class="hero-description">
+          I'm an engineering and physics student interested in the
+          intersection of fundamental science, computational methods
+          and practical technology.
+        </p>
+        <div class="hero-links">
+          <a class="primary-link" href="#projects">Explore my work ↗</a>
+          <a class="secondary-link" href="#about">A little about me</a>
+        </div>
+      </section>
+
+      <section class="intro section" id="about">
+        <p class="eyebrow">01 / ABOUT</p>
+        <div>
+          <h2>Curiosity, translated into practice.</h2>
+          <p>
+            My interests span mechanical engineering, theoretical and
+            computational physics, software development and emerging
+            technologies. I enjoy moving between understanding how
+            things work and building things that put that understanding
+            to use.
+          </p>
+          <p>
+            This site is a record of the projects, research, ideas and
+            experiments that emerge along the way.
+          </p>
+        </div>
+      </section>
+
+      <section class="section projects" id="projects">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / SELECTED WORK</p>
+            <h2>Things I'm building.</h2>
+          </div>
+          <span class="section-note">Projects & explorations</span>
+        </div>
+
+        <div class="project-grid">
+          {projects.map((project, index) => (
+            <article class="project-card">
+              <span class="project-number">0{index + 1}</span>
+              <p class="project-category">{project.category}</p>
+              <h3>{project.title}</h3>
+              <p class="project-description">{project.description}</p>
+              <span class="project-status">{project.status}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section interests" id="interests">
+        <p class="eyebrow">03 / AREAS OF INTEREST</p>
+        <div class="interest-list">
+          <span>Fundamental physics</span>
+          <span>Computational science</span>
+          <span>Mechanical systems</span>
+          <span>Artificial intelligence</span>
+          <span>Scientific software</span>
+          <span>Research & development</span>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <p class="eyebrow">04 / GET IN TOUCH</p>
+        <h2>Interested in working<br />on something meaningful?</h2>
+        <a href="mailto:your.email@example.com">Let's connect ↗</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>© {new Date().getFullYear()} Your Name</span>
+      <span>Built with curiosity.</span>
+    </footer>
+  </body>
 </html>
+
+<style>
+  :root {
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    color: #e9edf0;
+    background: #101820;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .site-header {
+    max-width: 1160px;
+    margin: auto;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #29343d;
+  }
+
+  .wordmark {
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+  }
+
+  .wordmark span { color: #68c6a2; }
+
+  nav { display: flex; gap: 30px; font-size: 0.85rem; color: #aeb9c1; }
+  nav a:hover, .secondary-link:hover { color: #68c6a2; }
+
+  main { max-width: 1160px; margin: auto; padding: 0 32px; }
+
+  .hero { padding: 145px 0 155px; max-width: 900px; }
+
+  .eyebrow {
+    color: #68c6a2;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    margin: 28px 0;
+  }
+
+  h1 span { color: #82939f; }
+
+  .hero-description {
+    color: #aeb9c1;
+    font-size: 1.08rem;
+    max-width: 620px;
+    line-height: 1.9;
+  }
+
+  .hero-links { display: flex; gap: 28px; align-items: center; margin-top: 38px; font-size: 0.9rem; }
+  .primary-link { background: #68c6a2; color: #101820; padding: 12px 19px; border-radius: 3px; font-weight: 700; }
+  .primary-link:hover { background: #8bd9bb; }
+  .secondary-link { color: #aeb9c1; }
+
+  .section { padding: 90px 0; border-top: 1px solid #29343d; }
+
+  .intro { display: grid; grid-template-columns: 1fr 2fr; gap: 50px; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; letter-spacing: -0.035em; margin: 12px 0 25px; }
+  .intro p:not(.eyebrow) { color: #aeb9c1; max-width: 650px; }
+
+  .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 38px; }
+  .section-note { color: #82939f; font-size: 0.8rem; }
+
+  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .project-card { border: 1px solid #34414b; padding: 27px; min-height: 290px; display: flex; flex-direction: column; }
+  .project-number { color: #68c6a2; font-size: 0.75rem; }
+  .project-category { color: #82939f; font-size: 0.72rem; margin-top: 35px; }
+  .project-card h3 { font-size: 1.25rem; margin: 5px 0 10px; }
+  .project-description { color: #aeb9c1; font-size: 0.87rem; line-height: 1.7; }
+  .project-status { color: #68c6a2; font-size: 0.75rem; margin-top: auto; padding-top: 20px; }
+
+  .interest-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 35px; }
+  .interest-list span { border: 1px solid #34414b; padding: 12px 17px; color: #c5ced4; font-size: 0.87rem; }
+
+  .contact { padding: 100px 0; border-top: 1px solid #29343d; }
+  .contact a { color: #68c6a2; border-bottom: 1px solid #68c6a2; padding-bottom: 5px; }
+
+  footer {
+    max-width: 1160px;
+    margin: auto;
+    padding: 25px 32px;
+    border-top: 1px solid #29343d;
+    display: flex;
+    justify-content: space-between;
+    color: #82939f;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 700px) {
+    .site-header { align-items: flex-start; gap: 20px; flex-direction: column; }
+    nav { flex-wrap: wrap; gap: 18px; }
+    .hero { padding: 95px 0; }
+    .intro { grid-template-columns: 1fr; gap: 15px; }
+    .project-grid { grid-template-columns: 1fr; }
+    .section-heading { align-items: flex-start; flex-direction: column; }
+    main { padding: 0 22px; }
+    footer { padding-inline: 22px; }
+  }
+</style>
+
